@@ -8,13 +8,14 @@
  * - サイト内リンクは BASE_PATH と言語接頭辞を付けないページパスで書く（例 `[変換](/convert/png-to-webp/)`）。
  *   表示中の言語の URL に直して <Link> にする
  * - 記事内広告は `<Ad />`（ガイドのみ）
- * - サイト名は `<SiteName />`、公開中のアプリの一覧（名前と説明）は `<SiteApps />`
+ * - サイト名は `<SiteName />`、公開中のアプリの一覧（名前と説明）は `<SiteApps />`、
+ *   お問い合わせのメールアドレス（mailto のリンク）は `<ContactEmail />`
  */
 import type { MDXComponents, MDXContent } from "mdx/types";
 import { type ComponentProps, createContext, type ReactNode, useContext } from "react";
 import { Link, useLocation } from "react-router";
 import { AdSlot } from "~/platform/ads/AdSlot";
-import { SITE_NAME } from "~/platform/config";
+import { CONTACT_EMAIL, SITE_NAME } from "~/platform/config";
 import { type Lang, useLang } from "~/platform/i18n";
 import { SITE_PAGES } from "~/platform/legal/paths";
 import { createAppPaths, parsePath } from "~/platform/paths";
@@ -90,6 +91,11 @@ function SiteName() {
   return SITE_NAME[useLang()];
 }
 
+/** お問い合わせのメールアドレス（mailto のリンク） */
+function ContactEmail() {
+  return <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
+}
+
 /** 公開中のアプリの一覧（運営者情報のページ用。アプリを足し引きしても本文を直さなくてよい） */
 function SiteApps() {
   const lang = useLang();
@@ -123,7 +129,7 @@ export function MdxBody({
   return (
     <ContentAppContext.Provider value={appPath}>
       <div className="prose-content">
-        <Body components={{ ...COMPONENTS, SiteName, SiteApps }} />
+        <Body components={{ ...COMPONENTS, SiteName, SiteApps, ContactEmail }} />
         {children}
       </div>
     </ContentAppContext.Provider>

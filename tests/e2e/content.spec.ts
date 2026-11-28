@@ -205,9 +205,7 @@ test("サイト共通の運営者情報に運営者名・お問い合わせ先�
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
     await expect(page.locator("main")).toContainText("katoline");
-    await expect(
-      page.locator('main a[href="https://github.com/katoline/useful-site/issues"]').first(),
-    ).toBeVisible();
+    await expect(page.locator('main a[href^="mailto:"]').first()).toBeVisible();
     const appsBase = path === "/about/" ? "/" : "/en/";
     await expect(page.locator(`main .prose-content a[href="/sound-meter${appsBase}"]`)).toHaveCount(
       1,

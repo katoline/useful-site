@@ -337,7 +337,7 @@ Markdown をブラウザ内で整え、**ブラウザの印刷で PDF にする*
 
 - `/assets/*` は存在しないファイルの 404 にも immutable のキャッシュが付く。`wrangler rollback` で旧版に戻した直後にその 404 を受け取った利用者は、旧チャンクを読めない
 - Service Worker が無い状態（サイトデータを消した後）で OS の共有を使うと、`POST /image-adjust/share-target` は 405 になる
-- お問い合わせは GitHub の Issue（`https://github.com/katoline/useful-site/issues`）で受け付ける。Issue は公開されるので、規約・about に「個人情報を書かない」旨を書いてある（`app/platform/content/{ja,en}/privacy.mdx` の「個人情報の取り扱い」・`about.mdx`）
+- お問い合わせはメールで受け付ける。アドレスは `app/platform/config/index.ts` の `CONTACT_EMAIL` だけで定義し、MDX の本文では `<ContactEmail />`（mailto のリンク）で出す（`about.mdx`・`privacy.mdx` の「個人情報の取り扱い」と「お問い合わせ」・`terms.mdx`）。ページに公開しているので迷惑メールが届きうる
 - Android 実機の共有受け取りの `Sec-Fetch-Site` は未確認（Image Adjust の PWA の項）
 - 回線速度テストは Cloudflare のデータセンターまでを測るので、Fast.com（プロバイダー近くの Netflix のサーバー）等とは値が一致しない。プロバイダーと Cloudflare の間の経路が混むと、プログラムでは改善できない。回数制限の効き方は本番で未確認。1 回の測定で数十〜数百 MB を送受信するので、Workers の利用量（リクエスト数・CPU 時間）に注意する
 - 騒音計の既定の補正値は、iOS（+122）は静かな部屋（約 42dB(A)）の 1 点だけで決めた。大きい音でも差が無いか、機種による違いは未確認。Android・パソコン（+100）は実機と比べていない

@@ -42,7 +42,7 @@ describe("content（MDX）", () => {
       const about = readFileSync(path.join(SHARED_CONTENT_DIR, lang, "about.mdx"), "utf8");
       expect(about).toMatch(/export const frontmatter/);
       expect(about).toContain("katoline");
-      expect(about).toContain("https://github.com/katoline/useful-site/issues");
+      expect(about).toContain("<ContactEmail />");
     }
   });
 
