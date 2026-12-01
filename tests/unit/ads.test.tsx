@@ -94,6 +94,13 @@ afterEach(() => {
   delete window.adsbygoogle;
 });
 
+/** 後から表示される枠。表示する関数を onReady で受け取る */
+function AdditionalSlot({ onReady }: { onReady: (show: () => void) => void }) {
+  const [shown, setShown] = useState(false);
+  onReady(() => setShown(true));
+  return shown ? <AdSlot format="responsive" /> : null;
+}
+
 function configure() {
   vi.stubEnv("VITE_ADSENSE_CLIENT", "ca-pub-1234567890");
   vi.stubEnv("VITE_ADSENSE_SLOT_RESPONSIVE", "1111111111");
@@ -295,15 +302,13 @@ describe("AdSlot", () => {
     mockSlotVisibility();
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     let showSlot: () => void = () => {};
-    function AdditionalSlot() {
-      const [shown, setShown] = useState(false);
-      showSlot = () => setShown(true);
-      return shown ? <AdSlot format="responsive" /> : null;
-    }
+    const onReady = (show: () => void) => {
+      showSlot = show;
+    };
     const { container } = renderWithI18n(
       <>
         <AdSlot format="responsive" />
-        <AdditionalSlot />
+        <AdditionalSlot onReady={onReady} />
         <AdSlot format="responsive" />
         <AdSlot format="responsive" />
       </>,
