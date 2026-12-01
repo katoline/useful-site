@@ -1,4 +1,7 @@
 // @vitest-environment happy-dom
+// happy-dom 21 から iframe のページ読み込みが既定で無効（SSRF 対策）。このテストは about:blank の iframe に
+// doc.write するだけで外部へは通信しないので、このファイルだけ有効にする
+// @vitest-environment-options {"settings":{"enableIframePageLoading":true}}
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_SETTINGS } from "../../../domain/document-settings";
 import { buildPrintDocument } from "../core/document";
