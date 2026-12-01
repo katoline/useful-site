@@ -83,7 +83,6 @@ export function FileInput({ onFiles, onUrl, urlBusy, urlError, limitNote }: File
       <input
         ref={folderRef}
         type="file"
-        // @ts-expect-error webkitdirectory は React の型に無い
         webkitdirectory=""
         multiple
         className="hidden"
