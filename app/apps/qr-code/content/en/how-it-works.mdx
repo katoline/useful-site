@@ -3,10 +3,10 @@ export const frontmatter = {
   description:
     "What this tool actually does to turn a URL into a QR code, with real numbers: why error correction is fixed at H, how much the center icon covers, the margin and resolution rules, how the PNG and SVG files are built, and what the tool does not do.",
   datePublished: "2026-11-28",
-  dateModified: "2026-11-28",
+  dateModified: "2026-12-09",
 };
 
-The [QR code generator](/) turns a URL into a QR code on the spot, lets you place an icon in the center and saves the result as PNG or SVG. This article explains what happens behind the scenes and the rules the tool uses to decide that a code is fit to save, using the tool's own settings and numbers calculated with the same encoding library and settings the tool uses.
+Every QR code this tool makes uses error correction level H and a 4-module margin. A color with less than 7:1 contrast against white, or a PNG size that gives less than 4 px per module, simply cannot be saved. None of these are options on screen, and each one has a reason. Below we follow what the [QR code generator](/) does from the moment it receives a URL until it writes out a PNG or SVG, using the tool's own settings and numbers calculated with the same encoding library and settings the tool uses.
 
 For how QR codes work in general and tips on scan-friendly design, see [How to make QR codes that scan reliably](/guide/qr-tips/).
 
@@ -108,11 +108,17 @@ The file is named after the URL's host name, for example `example.com.png`.
 - **It never expires**: the URL itself is inside the QR code, so it keeps working even if this site disappears. The flip side is that you cannot change the destination after the code is made. If it might change, use the URL of a page you control.
 - **It does not store anything**: the URL, settings and icon are kept only in the tab's memory so they survive switching languages. They are not saved on your device or on our server, and they disappear when you reload.
 
-## Summary
+## What the tool guarantees, and what you still need to check
 
-- Error correction is always H. The icon plus its one-module backing covers about 3–8% of the QR code itself
-- The margin is always 4 modules, the color always has at least 7:1 contrast against white, and a PNG always has at least 4 px per module
-- The SVG is a simple shape that contains no URL text and refers to nothing external. The PNG is drawn with a whole number of pixels per module
-- No URL rewriting, no scan tracking, no expiry — and everything runs in your browser
+The tool enforces the numeric rules, but only you can check how the code is placed and whether it actually scans.
 
-Even when all these rules are met, how easily a code scans depends on the device, the app and the print quality. Before handing out a code, check that it scans on the devices people will actually use. To make one, open the [QR code generator](/); other articles are in the [guide index](/guide/).
+| Area | Fixed or checked by the tool | Check yourself before distributing |
+| --- | --- | --- |
+| Error correction and icon | Always level H. The icon plus its one-module backing covers about 3–8% of the QR code itself | Is the icon as small as it can be while still recognizable? |
+| Margin and color | Always a 4-module margin and at least 7:1 contrast against white. Inverted codes cannot be made | After placing the code, does any text or artwork overlap the margin? |
+| Resolution | A PNG always has at least 4 px per module, drawn at a whole number of pixels per module. An SVG stays sharp at any size | Are you using SVG for print and large signs? |
+| Contents | The SVG contains no URL text and refers to nothing external. Everything runs in your browser | — |
+| Destination | The URL goes in exactly as entered. No rewriting, no scan tracking, no expiry | If the destination might change later, did you use the URL of a page you control? |
+| Scanning | — | Does it scan on the devices, apps and print conditions people will actually use? |
+
+The last row is the one the tool cannot check for you, however well a code meets the rules, because how easily a code scans depends on the device, the app and the print quality.

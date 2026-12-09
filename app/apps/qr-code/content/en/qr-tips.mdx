@@ -3,10 +3,10 @@ export const frontmatter = {
   description:
     "How QR codes work (modules, versions, error correction), plus tips on quiet zones, contrast, print size, URL length, PNG vs. SVG and testing before you print.",
   datePublished: "2026-11-05",
-  dateModified: "2026-11-05",
+  dateModified: "2026-12-09",
 };
 
-A QR code is a handy way to get people to a web page without typing, but small mistakes can leave you with a code that phones ignore or that only scans from a few centimeters away. Once it is printed, the only fix is a reprint. This guide explains the basic structure of a QR code and then walks through the things that actually decide whether it scans.
+When a printed QR code turns out not to scan, the only fix is a reprint. Codes that phones ignore, or that only scan from a few centimeters away, usually come up short on module size, quiet zone or contrast. We start with the parts a QR code is made of, then go through the things that decide whether it scans, one at a time.
 
 You can make one with our [QR code generator](/). Several of the settings discussed below, such as error correction and the margin, are already fixed to scan-friendly values in the tool.
 
@@ -116,8 +116,18 @@ However carefully you make a code, you cannot be sure it works until you try it.
 
 Be especially thorough if you added a center icon or used a color other than black. The [use cases and checklist](/guide/qr-uses/) article has a table of checks for different situations, and you can find other articles in the [guide index](/guide/).
 
-## Summary
+## Quick reference when you're unsure
 
-A QR code that scans reliably comes down to four things: keep the data small so the modules stay large, keep the quiet zone, use a dark color on a light background, and test the real thing. Our [QR code generator](/) fixes error correction at H, includes a 4-module margin on a white background, and blocks low-contrast colors and PNG sizes that are too coarse. Print size and real-world testing are still up to you, so check them for each use.
+| Situation | Rule of thumb |
+| --- | --- |
+| Business cards and flyers read in the hand | 2–3 cm, and no smaller than about 2 cm square |
+| Posters read from a distance | About one tenth of the scanning distance (about 20 cm at 2 m) |
+| A long URL that has to print small | Remove unnecessary parameters to shorten it, or print larger |
+| Print artwork and large signs | SVG. For PNG at 300 dpi, 1024 px is sharp up to about 8.7 cm and 2048 px up to about 17 cm |
+| Web pages, social media, slides, documents | PNG |
+| A center icon or a color other than black | Use level H and test thoroughly on several phones |
+| You want a dark background | Avoid inverting; put dark modules on a light background |
+
+Our [QR code generator](/) fixes error correction at H, includes a 4-module margin on a white background, and blocks low-contrast colors and PNG sizes that are too coarse. That leaves three things in the table up to you: print size, file format and URL length.
 
 QR Code is a registered trademark of DENSO WAVE INCORPORATED.
