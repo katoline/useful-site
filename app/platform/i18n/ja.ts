@@ -44,6 +44,8 @@ export const ja = {
   },
   content: {
     updated: "更新日：{date}",
+    published: "公開日：{date}",
+    writtenBy: "執筆：",
     guideTitle: "{app}のガイド",
     guideDescription: "{app}の使い方と、使う場面で役立つ知識をまとめた解説記事です。",
     related: "使い方と解説",

@@ -2,11 +2,15 @@
  * アプリの解説記事（content/<lang>/<slug>.mdx）の一覧・本文・meta の共通部分。
  * 各アプリの pages/guide-index・pages/guide-article から使う（記事の一覧はアプリが domain に持つ）。
  */
-import type { MetaDescriptor } from "react-router";
+import type { MouseEvent } from "react";
+import { Link, type MetaDescriptor } from "react-router";
 import { AdSlot } from "../ads/AdSlot";
+import { SITE_OPERATOR } from "../config";
 import { createT, type Lang, LOCALE, useI18n } from "../i18n";
+import { createAppPaths } from "../paths/app-paths";
 import { articleJsonLd } from "../seo/json-ld";
 import { buildPageMeta } from "../seo/meta";
+import { handleAppNavigation } from "../shell/app-navigation";
 import { LocalizedLink } from "../shell/LocalizedLink";
 import { PageHeader } from "../shell/PageHeader";
 import { ContentBody, type ContentFrontmatter, type ContentModule, pickContent } from "./mdx";
@@ -156,19 +160,55 @@ export function guideArticleMeta(input: {
   });
 }
 
+/**
+ * 記事の署名（執筆者・公開日・更新日）。執筆者は運営者情報（/about/）へのリンク。
+ * 公開日と更新日が同じなら公開日だけを出す。appPath は表示中のアプリ（Service Worker の制御下でのアプリ外への遷移に使う）
+ */
+export function ArticleByline({
+  frontmatter,
+  appPath,
+}: {
+  frontmatter: ContentFrontmatter;
+  appPath: string;
+}) {
+  const { t, lang } = useI18n();
+  const { datePublished, dateModified } = frontmatter;
+  const about = createAppPaths("").localizedPath(lang, "about");
+  return (
+    <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm" data-article-byline>
+      <span>
+        {t("content.writtenBy")}
+        <Link
+          to={about}
+          rel="author"
+          className="font-medium text-foreground underline underline-offset-4 hover:decoration-2"
+          onClick={(event: MouseEvent<HTMLAnchorElement>) => handleAppNavigation(event, appPath)}
+        >
+          {SITE_OPERATOR}
+        </Link>
+      </span>
+      {datePublished && (
+        <time dateTime={datePublished}>
+          {t("content.published", { date: formatContentDate(lang, datePublished) })}
+        </time>
+      )}
+      {dateModified && dateModified !== datePublished && (
+        <time dateTime={dateModified}>
+          {t("content.updated", { date: formatContentDate(lang, dateModified) })}
+        </time>
+      )}
+    </span>
+  );
+}
+
 /** 記事の本文。本文中の <Ad /> と、本文の後の 1 枠で記事内広告は 2 枠まで */
 export function GuideArticle({ content, appPath }: { content: ContentModule; appPath: string }) {
-  const { t, lang } = useI18n();
-  const { title, dateModified } = content.frontmatter;
+  const { title } = content.frontmatter;
   return (
     <article>
       <PageHeader
         title={title}
-        lead={
-          <time dateTime={dateModified} className="text-sm">
-            {t("content.updated", { date: formatContentDate(lang, dateModified) })}
-          </time>
-        }
+        lead={<ArticleByline frontmatter={content.frontmatter} appPath={appPath} />}
       />
       <ContentBody content={content} appPath={appPath} />
       <AdSlot format="in-article" className="mt-12 max-w-3xl" />

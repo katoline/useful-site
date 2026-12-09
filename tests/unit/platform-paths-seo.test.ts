@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SITE_NAME, SITE_ORIGIN } from "~/platform/config";
+import { SITE_NAME, SITE_OPERATOR, SITE_ORIGIN } from "~/platform/config";
 import { createAppPaths, parsePath, switchLangPath } from "~/platform/paths";
 import { articleJsonLd, webApplicationJsonLd } from "~/platform/seo/json-ld";
 import { buildPageMeta } from "~/platform/seo/meta";
@@ -76,5 +76,17 @@ describe("複数アプリのURL境界", () => {
         description: "Guide",
       }).mainEntityOfPage,
     ).toBe(`${SITE_ORIGIN}/image-adjust/en/guide/favicon-setup/`);
+  });
+
+  it("記事の JSON-LD は運営者を執筆者（author）にし、運営者情報のページを指す", () => {
+    expect(
+      articleJsonLd({
+        lang: "en",
+        appPath: "qr-code",
+        page: "guide/qr-tips",
+        headline: "Guide",
+        description: "Guide",
+      }).author,
+    ).toEqual({ "@type": "Person", name: SITE_OPERATOR, url: `${SITE_ORIGIN}/en/about/` });
   });
 });

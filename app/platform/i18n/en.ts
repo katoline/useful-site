@@ -45,6 +45,8 @@ export const en = {
   },
   content: {
     updated: "Updated: {date}",
+    published: "Published: {date}",
+    writtenBy: "Written by ",
     guideTitle: "{app} guide",
     guideDescription:
       "Articles on using {app}, plus background knowledge that helps when you use it.",

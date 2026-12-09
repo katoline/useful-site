@@ -3,8 +3,10 @@
  */
 
 import { AdSlot } from "~/platform/ads/AdSlot";
+import { ArticleByline } from "~/platform/content/articles";
 import { PageHeader } from "~/platform/shell/PageHeader";
 import { type Lang, LOCALE, useI18n } from "../../../i18n";
+import { APP_PATH } from "../../../shared/config";
 import { articleJsonLd, type BreadcrumbItem } from "../../../shared/seo/json-ld";
 import { buildPageMeta } from "../../../shared/seo/meta";
 import { ContentBody, type ContentModule } from "./mdx";
@@ -43,8 +45,19 @@ function formatDate(lang: Lang, ymd: string): string {
   }).format(date);
 }
 
-/** 記事本文。ads を付けると本文の後にも記事内広告を 1 枠置く（本文中の <Ad /> と合わせて 2 枠まで） */
-export function ContentPage({ content, ads = false }: { content: ContentModule; ads?: boolean }) {
+/**
+ * 記事本文。ads を付けると本文の後にも記事内広告を 1 枠置く（本文中の <Ad /> と合わせて 2 枠まで）。
+ * byline を付けると見出しの下に執筆者・公開日・更新日を出す（解説記事。付けなければ更新日だけ）
+ */
+export function ContentPage({
+  content,
+  ads = false,
+  byline = false,
+}: {
+  content: ContentModule;
+  ads?: boolean;
+  byline?: boolean;
+}) {
   const { t, lang } = useI18n();
   const { title, dateModified } = content.frontmatter;
   return (
@@ -52,9 +65,13 @@ export function ContentPage({ content, ads = false }: { content: ContentModule; 
       <PageHeader
         title={title}
         lead={
-          <time dateTime={dateModified} className="text-sm">
-            {t("content.updated", { date: formatDate(lang, dateModified) })}
-          </time>
+          byline ? (
+            <ArticleByline frontmatter={content.frontmatter} appPath={APP_PATH} />
+          ) : (
+            <time dateTime={dateModified} className="text-sm">
+              {t("content.updated", { date: formatDate(lang, dateModified) })}
+            </time>
+          )
         }
       />
       <ContentBody content={content} />

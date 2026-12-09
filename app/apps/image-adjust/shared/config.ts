@@ -7,7 +7,9 @@ export {
   normalizeSiteOrigin,
   SITE_ORIGIN,
 } from "../../../platform/config/index.ts";
-export const BASE_PATH = `/${manifest.path}`;
+/** アプリのパス（先頭のスラッシュなし） */
+export const APP_PATH = manifest.path;
+export const BASE_PATH = `/${APP_PATH}`;
 export const STORAGE_PREFIX = `${manifest.id}:`;
 export const API_BASE_PATH = `${BASE_PATH}/api`;
 export const SITE_NAME = manifest.name.ja;

@@ -50,5 +50,5 @@ export default function GuideArticle() {
   const lang = useLang();
   const content = contentFor(lang, useLocation().pathname);
   if (!content) return <NotFound />;
-  return <ContentPage content={content} ads />;
+  return <ContentPage content={content} ads byline />;
 }
