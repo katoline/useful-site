@@ -38,7 +38,7 @@ export const SITE_ORIGIN: string = readEnvOrigin() ?? DEFAULT_SITE_ORIGIN;
 export const STORAGE_PREFIX = "site:";
 export const SITE_NAME = { ja: "便利ツール集", en: "Handy Tools" } as const;
 /** お問い合わせ先のメールアドレス（運営者情報・規約類の本文は MDX の `<ContactEmail />` で出す） */
-export const CONTACT_EMAIL = "vamtntke@gmail.com";
+export const CONTACT_EMAIL = "tonosaki.sub@gmail.com";
 export function absoluteUrl(path: string): string {
   return `${SITE_ORIGIN}/${path.replace(/^\/+/, "")}`;
 }

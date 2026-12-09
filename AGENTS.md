@@ -111,6 +111,7 @@ Service Worker を持つアプリ（現状 Image Adjust）は、先に自分を 
 - 高さを先に確保する（CLS 防止）。オフラインでは隠す。印刷では隠す（`print:hidden`）
 - 1 ページの広告枠は 3 つ以内に配置する。枠数による描画の制限は行わない。開発時だけ `ads/slot-registry.ts` が実際に表示中の枠を数え、3 つを超えたら `console.warn` を出す（CSS で非表示の枠は除き、画面幅の変更時も確認する）
 - AdSense のスクリプト（`adsbygoogle.js?client=…`、`async`・`crossorigin="anonymous"`）は `app/root.tsx` の `<AdSenseScript />`（`ads/AdSenseScript.tsx`・`ads/loader.ts`）が 1 ページで 1 回だけ入れる。ハイドレーション後に `requestIdleCallback`（無ければ `load` 後の `setTimeout`）で読み、オフラインでは読まない。クライアント側遷移では入れ直さない。インラインスクリプトは使わない
+- `VITE_ADSENSE_CLIENT` が正しい形式なら、全ページの `<head>` に `<meta name="google-adsense-account" content="ca-pub-…">` を入れる（`app/root.tsx`）。スクリプトはハイドレーション後に読むので、HTML だけでサイトの所有者が分かるようにする
 - 各枠は画面に近づいてから（IntersectionObserver、rootMargin 200px）、スクリプトの読み込み後に 1 回だけ `adsbygoogle.push({})` する。push は「まだ埋まっていない最初の `ins.adsbygoogle`」を埋めるので、`adsbygoogle` のクラスは push の直前に付ける（画面外の枠を先に埋めない）
 - 環境変数（`.env.example`）：`VITE_ADSENSE_CLIENT`（`ca-pub-<数字>`）と、形式ごとの既定の広告ユニット ID `VITE_ADSENSE_SLOT_BANNER`・`_RESPONSIVE`・`_IN_ARTICLE`・`_SIDEBAR`（数字のみ。形式違いは未設定扱い）。`<AdSlot>` は `slot` 省略時に形式の既定 ID を使う（`ads/config.ts`）
 - クライアント ID と広告ユニット ID が揃わない枠は、dev で破線のプレースホルダー、本番で非表示
