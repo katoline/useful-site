@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { LANGS } from "~/platform/i18n/langs";
 import { EXTERNAL_TRANSMISSION_ANCHOR } from "~/platform/legal/paths";
+import type { AppManifest } from "~/platform/types";
 import { findMissingTranslations } from "../../scripts/vite-plugin-site-files";
 
 const SHARED_CONTENT_DIR = path.resolve(import.meta.dirname, "../../app/platform/content");
@@ -34,6 +35,23 @@ describe("content（MDX）", () => {
             existsSync(path.join(APPS_DIR, app, "content", lang, `${slug}.mdx`)),
             `${app} ${lang}/${slug}`,
           ).toBe(true);
+    }
+  });
+
+  it("manifest の featuredGuides（ポータルのおすすめ記事）は記事があり、題名が frontmatter と一致する", async () => {
+    for (const app of readdirSync(APPS_DIR)) {
+      const file = path.join(APPS_DIR, app, "manifest.ts");
+      if (!existsSync(file)) continue;
+      const { manifest } = (await import(file)) as { manifest: AppManifest };
+      for (const guide of manifest.featuredGuides ?? [])
+        for (const lang of LANGS) {
+          const mdx = path.join(APPS_DIR, app, "content", lang, `${guide.slug}.mdx`);
+          expect(existsSync(mdx), `${app} ${lang}/${guide.slug}`).toBe(true);
+          const title = readFileSync(mdx, "utf8").match(/^\s*title:\s*"((?:[^"\\]|\\.)*)"/m)?.[1];
+          expect(guide.title[lang], `${app} ${lang}/${guide.slug}`).toBe(
+            title === undefined ? undefined : JSON.parse(`"${title}"`),
+          );
+        }
     }
   });
 

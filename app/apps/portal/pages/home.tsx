@@ -58,15 +58,23 @@ export function meta({ location }: { location: { pathname: string } }) {
 }
 const FEATURES = [1, 2, 3, 4] as const;
 
-/** ガイド（メニューに "guide" を持つアプリ）へのリンク */
+/** ガイド（メニューに "guide" を持つアプリ）と、manifest の featuredGuides の記事へのリンク */
 function guideLinks(lang: "ja" | "en") {
   return listedApps
     .filter((app) => app.menu.some((item) => item.page === "guide"))
-    .map((app) => ({
-      id: app.id,
-      name: app.name[lang],
-      url: createAppPaths(app.path).localizedPath(lang, "guide"),
-    }));
+    .map((app) => {
+      const { localizedPath } = createAppPaths(app.path);
+      return {
+        id: app.id,
+        name: app.name[lang],
+        url: localizedPath(lang, "guide"),
+        articles: (app.featuredGuides ?? []).map((guide) => ({
+          slug: guide.slug,
+          title: guide.title[lang],
+          url: localizedPath(lang, `guide/${guide.slug}`),
+        })),
+      };
+    });
 }
 
 export default function Home() {
@@ -179,15 +187,31 @@ export default function Home() {
             {dict.guidesTitle}
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{dict.guidesLead}</p>
-          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {guides.map((guide) => (
-              <li key={guide.id}>
-                <Link
-                  to={guide.url}
-                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-muted-foreground"
-                >
-                  {dict.guideOf.replace("{app}", guide.name)}
-                </Link>
+              <li key={guide.id} className="rounded-lg border border-border p-4">
+                <h3 className="font-semibold">
+                  <Link
+                    to={guide.url}
+                    className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-muted-foreground"
+                  >
+                    {dict.guideOf.replace("{app}", guide.name)}
+                  </Link>
+                </h3>
+                {guide.articles.length > 0 && (
+                  <ul className="mt-1 space-y-1 text-sm">
+                    {guide.articles.map((article) => (
+                      <li key={article.slug}>
+                        <Link
+                          to={article.url}
+                          className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                        >
+                          {article.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
