@@ -14,6 +14,12 @@ export const en = {
     icons: "Icon Generator",
     guide: "Guides",
   },
+  formatLinks: {
+    title: "Conversion and compression by format",
+    lead: "Common combinations also have their own pages, with the output format preset and notes written for that format.",
+    convert: "Convert between formats",
+    compress: "Compress without changing the format",
+  },
   footer: {
     about: "How to use",
     privacy: "Privacy Policy",

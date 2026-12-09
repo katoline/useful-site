@@ -2,6 +2,7 @@ import { PageHeader } from "~/platform/shell/PageHeader";
 import { faqFromDict, ImageTool } from "../../features/image-processing";
 import { remoteImageLoader } from "../../features/remote-image";
 import { useI18n } from "../../i18n";
+import { FormatLinks } from "../../shared/FormatLinks";
 import { faqJsonLd, webApplicationJsonLd } from "../../shared/seo/json-ld";
 import { buildPageMeta, metaContext } from "../../shared/seo/meta";
 import type { Route } from "./+types/route";
@@ -32,6 +33,7 @@ export default function Home() {
         faq={faqFromDict(t, "tool.faq.home")}
         remoteImage={remoteImageLoader}
       />
+      <FormatLinks />
     </>
   );
 }

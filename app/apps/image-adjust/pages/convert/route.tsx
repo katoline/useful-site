@@ -10,6 +10,7 @@ import {
 import { faqFromDict, ImageTool } from "../../features/image-processing";
 import { remoteImageLoader } from "../../features/remote-image";
 import { useI18n } from "../../i18n";
+import { FormatLinks } from "../../shared/FormatLinks";
 import { PageDetails } from "../../shared/PageDetails";
 import { faqJsonLd, webApplicationJsonLd } from "../../shared/seo/json-ld";
 import { buildPageMeta, metaContext } from "../../shared/seo/meta";
@@ -81,6 +82,7 @@ export default function ConvertPairPage() {
           label: t("pages.guide.articles.image-formats"),
         }}
       />
+      <FormatLinks current={`convert/${pair}`} />
     </>
   );
 }
