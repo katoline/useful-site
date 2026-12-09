@@ -228,7 +228,14 @@ test("サイト共通の更新履歴が日付の見出しつきで表示され�
     await expect(
       page.locator(`main .prose-content a[href="/speed-test${base}guide/how-it-works/"]`),
     ).toHaveCount(1);
-    await expect(page.locator(`main .prose-content a[href="${base}about/"]`)).toHaveCount(1);
+    await expect(page.locator(`main .prose-content a[href="${base}about/"]`).first()).toBeVisible();
+    // 英語のページに、日本語の URL のままのサイト共通ページへのリンクが残っていない
+    if (base === "/en/")
+      await expect(
+        page.locator(
+          'main .prose-content a:is([href="/about/"], [href="/privacy/"], [href="/terms/"])',
+        ),
+      ).toHaveCount(0);
     await expect(page.locator(`footer a[href="${path}"]`)).toHaveCount(1);
   }
 });
