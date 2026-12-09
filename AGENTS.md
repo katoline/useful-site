@@ -77,7 +77,7 @@ platform ──▶ apps/*/manifest.ts 等（規約による自動収集だけ。
 
 | 置くもの | 必須 | 役割 |
 | --- | --- | --- |
-| `manifest.ts` | 必須 | `export const manifest = {...} satisfies AppManifest`（型は `app/platform/types.ts`）。`id`・`path`・`name`・`description`（日英）・`category`・`status`（`public` / `beta` / `hidden`。`hidden` は一覧・メニュー・sitemap に出さない）・`icon`・`order`・`menu`（アプリ内のメニュー項目）。データだけを持つ |
+| `manifest.ts` | 必須 | `export const manifest = {...} satisfies AppManifest`（型は `app/platform/types.ts`）。`id`・`path`・`name`・`description`（日英）・`category`・`status`（`public` / `beta` / `hidden`。`hidden` は一覧・メニュー・sitemap に出さない）・`icon`・`order`・`menu`（アプリ内のメニュー項目）・`featuredGuides`（任意。ポータルの「使い方と解説」に出すおすすめ記事。`title` は記事の frontmatter の title と同じにする。`tests/unit/content.test.ts` が確かめる）。データだけを持つ |
 | `routes.ts` | 必須 | `appPath`・`createRoutes()`・`allPagePaths()`（sitemap の対象。言語に依存しないパス）・`allBuildPaths()`（prerender の対象）を export する。ルート id は `<id>/<lang>/<ページ>`。日英とも `LANGS` と `LANG_PREFIX`、`createAppPaths()` を使う（markdown-pdf を参照） |
 | `layout.tsx` | 実質必須 | `<Shell config={{ appPath, name, menu }}>` で包んで `<Outlet />` を出す |
 | `i18n/` | 必須 | `ja.ts`・`en.ts`・`types.ts`・`index.ts`（アプリの文言。`en` は型で縛る。Vitest が日英のキー一致を検査する） |
@@ -265,6 +265,7 @@ tests/unit, tests/e2e      サイト共通の Vitest・Playwright
 - **ガイド（解説記事）**：ツールだけのページは中身の薄いページと見なされやすいので（AdSense の「有用性の低いコンテンツ」で不承認になった）、各アプリに使う場面で役立つ解説記事を置く。image-adjust 以外は `app/platform/content/articles.tsx` の部品（`GuideIndexPage`・`GuideArticle`・`guideIndexMeta`・`guideArticleMeta`・`RelatedGuides`）を使う：`domain/guides.ts` に `GUIDE_SLUGS`、`content/{ja,en}/<slug>.mdx`、`routes.ts` に `guide` と `guide/<slug>` の静的ルート（`allPagePaths()` にも）、`pages/guide-index`・`pages/guide-article`、`manifest.ts` の `menu` に `guide`、ツールのページの下に `<RelatedGuides>`（markdown-pdf 等を参照）。ポータルは `menu` に `guide` を持つアプリのガイドへリンクする。`tests/unit/content.test.ts` が `GUIDE_SLUGS` の日英の記事の有無を確かめる
 - **更新履歴（`/changelog/`）**：アプリ・記事の追加、利用者に見える改善、不具合・セキュリティの修正をしたら、`app/platform/content/{ja,en}/changelog.mdx` の先頭に日付の h2 で足し、frontmatter の `dateModified` も更新する（依存の定期更新・CI など画面や動作が変わらないものは書かない）。サイトが手入れされ続けていることを示す記録で、AdSense の審査でも見られる
 - 記事の本文を直したら、その記事の `dateModified` を更新する（ページに「更新日」として出る）
+- ガイドの記事は見出しの下に署名（執筆者 `SITE_OPERATOR`（`app/platform/config/index.ts`）→ `/about/` へのリンク・公開日・更新日。`ArticleByline`、`app/platform/content/articles.tsx`）を出し、Article の JSON-LD にも `author` として入る
 - 先頭で `export const frontmatter = { title, description, datePublished, dateModified }` を出す（YAML は使えない）。title がページの h1 と `<title>` になる。本文の見出しは h2 から
 - サイト内リンクは、そのアプリの `/<アプリ>` と言語接頭辞なしのページパスで書く（image-adjust なら `[変換](/convert/png-to-webp/)`）。表示中の言語の URL に直る。サイト共通のページへは `/about/`・`/privacy/`・`/terms/`
 - 本文中（コードブロックの外）に `{` `}` `<` を素で書かない（JSX として解釈される）。見た目は `app/platform/content/prose.css`
