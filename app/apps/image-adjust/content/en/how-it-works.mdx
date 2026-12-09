@@ -3,12 +3,12 @@ export const frontmatter = {
   description:
     "A look inside Image Adjust: the encoders it runs in your browser (MozJPEG, libwebp, OxiPNG, libimagequant, gifsicle, SVGO), how target file sizes are found, how PNG quality maps to colors, and how EXIF, color profiles, transparency, animation and size limits are handled.",
   datePublished: "2026-11-28",
-  dateModified: "2026-11-28",
+  dateModified: "2026-12-09",
 };
 
 Image converters and compressors can look alike, but under the hood they use different encoders and interpret settings differently. “Quality 80” in one tool doesn't give the same file size or image as “quality 80” in another, and tools differ in what they do with EXIF data and color profiles.
 
-This article walks through exactly what the [converter and compressor](/) does between receiving an image and handing you the result. Use it when a result isn't what you expected, or when you want to know what a setting really means. For the differences between formats themselves, see [Choosing an Image Format](/guide/image-formats/); for web-specific advice, see [Making Landing Page Images Lighter](/guide/optimize-lp-images/).
+If the [converter and compressor](/) gives you a PNG whose colors shifted slightly, a file that won't shrink to your target, or a note that it kept the original, the reason lies somewhere in the steps below. They follow an image from the moment it arrives to the moment it's ready to save, in the order they actually run. For the differences between formats themselves, see [Choosing an Image Format](/guide/image-formats/); for web-specific advice, see [Making Landing Page Images Lighter](/guide/optimize-lp-images/).
 
 ## The processing pipeline
 
@@ -157,12 +157,17 @@ When you load an image from a URL, the browser usually can't fetch it directly f
 
 Images you load as files are never sent anywhere, including this relay. See the [Privacy Policy](/privacy/) for details.
 
-## Summary
+## When the result isn't what you expected
 
-- MozJPEG, libwebp, OxiPNG, libimagequant, gifsicle and SVGO run as WASM, so results are the same in every browser.
-- PNG “quality” is translated into a number of colors. The default of 80 means 97 colors, so turn on “Do not reduce PNG colors (lossless)” if a PNG must not change.
-- Target sizes are found by binary search over quality, picking the highest quality that fits. When a target can't be reached, resizing helps most.
-- EXIF orientation is applied to the pixels, EXIF and location data are dropped, and color profiles are kept.
-- If an image would get bigger in the same format and size, you get the original back.
+Common surprises, with the reason behind each and what to do about it.
 
-Actual savings vary a lot from image to image. Use “Compare” in the [converter and compressor](/) to view the before and after side by side while you choose your settings.
+| What happened | Why | What to do |
+| --- | --- | --- |
+| A PNG's colors changed, or a gradient shows banding | At the default quality of 80, the PNG is reduced to 97 colors | Turn on “Do not reduce PNG colors (lossless)” |
+| You're told the target couldn't be reached | Even quality 5 doesn't fit; the image is almost always too large in pixels | Reduce the width rather than pushing quality down |
+| You're told the original was kept | Saving in the same format at the same dimensions didn't make the file smaller | To make it smaller, change the format or resize |
+| Transparent areas turned white in a JPEG | JPEG has no transparency, so they're blended onto the background color (white by default) | Change the background color, or save as PNG or WebP to keep transparency |
+| EXIF is gone even with metadata removal turned off | Re-encoded images can't inherit their metadata | Keep the original file if you need the capture time or location |
+| An animated WebP didn't get smaller | It isn't converted or compressed for now (only metadata is removed) | — |
+
+A photo's colors, on the other hand, shouldn't shift: the color profile (ICC) is re-embedded even when metadata is removed. And because every encoder runs as WASM, the same image with the same settings gives the same result in any browser.

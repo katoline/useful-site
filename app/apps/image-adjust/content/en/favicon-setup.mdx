@@ -1,11 +1,13 @@
 export const frontmatter = {
   title: "How to Set Up a Favicon: Required Files and HTML Tags",
   description: "Everything you need for a modern favicon: the file set, the head HTML, a web manifest, dark mode SVG, fixing cache problems, and what Google needs to show your icon in search results.",
-  datePublished: "2026-10-12",
-  dateModified: "2026-10-12",
+  datePublished: "2026-10-20",
+  dateModified: "2026-12-09",
 };
 
-A favicon is the small icon shown in browser tabs, bookmarks, history and search results. It is a minor detail, but setting one up raises questions: is favicon.ico enough, what is an apple-touch-icon, do you need a manifest? This guide covers the smallest set of files that works well on today's browsers and phones, how to reference them in your `head`, and how to troubleshoot when the icon will not update.
+Browser tabs, bookmarks, history, Google search results: the small icon next to a page's title is its favicon. A single favicon.ico used to be enough. Today the iPhone home screen, the Android home screen and dark browser tabs each look for different files, so setting one up raises several questions at once: is favicon.ico enough, what is an apple-touch-icon, do you need a manifest?
+
+The table below is today's common file set, and the `head` needs four lines. If you replaced your icon and the old one keeps showing, jump to “When the favicon will not update” further down.
 
 ## The files you need
 
@@ -143,12 +145,14 @@ Exporting all these files by hand is tedious. This site's [favicon and icon gene
 
 For the best results, start from a square source of at least 512px, preferably an SVG or a large PNG. For background on picking formats, see [Choosing an Image Format](/guide/image-formats/).
 
-## Summary
+## Which files you need for each place
 
-- The core set: favicon.ico, favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png, a maskable icon and site.webmanifest.
-- Place them in the site root and reference them with `link` tags in the `head`.
-- SVG favicons can adapt to dark mode through `prefers-color-scheme`.
-- If an update does not show, suspect caching and change the URL to test.
-- For Google Search, put `link rel="icon"` on your home page and use a square image in multiples of 48px.
+You don't need the whole set. Pick files by where you want your icon to appear.
 
-If you are starting from scratch, the fastest route is to generate the set with the [icon generator](/icons/), drop it in your site root and verify.
+| Where the icon appears | Files you need | `head` snippet |
+| --- | --- | --- |
+| Browser tabs, bookmarks, search results | favicon.ico (plus favicon.svg if you want it to follow dark mode) | Lines 1 and 2 |
+| iOS home screen, Safari favorites | apple-touch-icon.png (180x180px) | Line 3 |
+| Android home screen, PWAs | icon-192.png, icon-512.png, icon-maskable-512.png, site.webmanifest | Line 4 |
+
+Whichever combination you choose, put favicon.ico in the site root: browsers request `/favicon.ico` even when your `head` doesn't mention it. If you want the icon in Google Search, also check that your home page's `head` has a `link rel="icon"` and that the image is a square in multiples of 48px.
