@@ -11,6 +11,22 @@ export const manifest = {
     ja: ["書きながらプレビュー", "用紙・余白・文字サイズを指定", "画像入りの文書も OK"],
     en: ["Live preview", "Paper, margin & font size", "Supports images"],
   },
+  featuredGuides: [
+    {
+      slug: "markdown-syntax",
+      title: {
+        ja: "Markdown の書き方早見表",
+        en: "Markdown Syntax Cheat Sheet",
+      },
+    },
+    {
+      slug: "pdf-tips",
+      title: {
+        ja: "Markdown から見やすい PDF を作るコツ",
+        en: "Tips for Clean PDFs from Markdown",
+      },
+    },
+  ],
   category: "document",
   status: "public",
   icon: "file-text",
