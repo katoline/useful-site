@@ -1,11 +1,11 @@
 export const frontmatter = {
   title: "How to Make Landing Page Images Lighter: Size, Format and Loading",
   description: "A practical guide to optimizing landing page images: recommended dimensions, formats and quality targets, srcset and picture, lazy loading, LCP and CLS fixes, and how to measure the results.",
-  datePublished: "2026-10-12",
-  dateModified: "2026-10-12",
+  datePublished: "2026-10-20",
+  dateModified: "2026-12-09",
 };
 
-A landing page is often the first thing a visitor sees after clicking an ad or a link. If it loads slowly, people leave before reading a word, and images are usually the biggest reason a page is slow. This guide covers how to shrink images while keeping them sharp: choosing dimensions, picking a format, loading images the right way, and measuring the outcome.
+Visitors who click an ad or a social link usually land on a landing page first. Make them wait there and they leave before reading a word, and images are usually what makes the page slow. To make images lighter while keeping them sharp, work on their dimensions, then their format and quality, then how they load, and finish by measuring.
 
 ## Start with the right dimensions
 
@@ -164,6 +164,12 @@ For the definitions and thresholds, [web.dev's Core Web Vitals guide](https://we
 - SVGs are optimized
 - LCP and CLS were checked in Lighthouse or PageSpeed Insights
 
-## Summary
+## What to tackle first
 
-Work in this order: cut oversized dimensions first, then choose a light format and quality, then tune how the images load. Resizing and format conversion are easy to batch with the [image converter and compressor](/). If you are also sorting out your site icons, see [How to Set Up a Favicon](/guide/favicon-setup/).
+The checklist items fall into three stages, ordered by how much they help. If you can't do everything at once, work from the top.
+
+1. **Cut oversized dimensions**: shrink anything much more than about twice its displayed width. Resizing and format conversion are easy to batch with the [image converter and compressor](/).
+2. **Choose a light format and quality**: WebP or JPEG for photos, SVG for logos, then tighten with a quality value or a target size.
+3. **Tune how images load**: `width` and `height`, `loading="lazy"` for off-screen images, `fetchpriority="high"` for the LCP image, and `srcset`, `sizes` and `picture` where they help.
+
+The icons that appear in browser tabs and on home screens are a separate set of files from your landing page images. [How to Set Up a Favicon](/guide/favicon-setup/) lists the files you need.

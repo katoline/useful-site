@@ -3,10 +3,10 @@ export const frontmatter = {
   description:
     "What this tool actually does with your Markdown, step by step: why raw HTML is not interpreted, how the preview is kept offline, how images are handled, the pros and limits of making PDFs with the browser's print feature, and the input limits.",
   datePublished: "2026-11-28",
-  dateModified: "2026-11-28",
+  dateModified: "2026-12-09",
 };
 
-The [Markdown to PDF](/) tool does everything — converting Markdown, showing the preview and saving the PDF — inside your browser, without a server. This article walks through what happens behind each button, in the order it happens, so you can judge what to rely on and when the result may not be exactly what you expect.
+When you press "Save as PDF", neither your Markdown nor your images are sent anywhere. The [Markdown to PDF](/) tool converts, previews and saves entirely inside your browser. Because it puts "no network access" and "nothing runs inside a document you received" first, it also has limits: HTML tags and external images, for example, are not available. Here is what happens behind each button, in the order it happens, so you can judge what to rely on.
 
 For the syntax itself, see the [Markdown syntax cheat sheet](/guide/markdown-syntax/). For choosing paper size and margins, see [Tips for clean PDFs from Markdown](/guide/pdf-tips/).
 
@@ -134,11 +134,18 @@ Your document and images are not sent to our server. Conversion and printing all
 
 So that a reload does not wipe your work, only the text you are editing and the page settings are kept in the browser's sessionStorage — temporary storage that belongs to that one tab. It is cleared when you close the tab, and other tabs and the site operator cannot see it. Images are not stored, so after a reload you need to add them again.
 
-## Summary
+## What you can and can't do
 
-- Markdown is converted with markdown-it. Raw HTML is shown as text, and unsafe URLs do not become links
-- The preview runs in a frame where scripts cannot run and nothing can be fetched from the network, and that preview is exactly what becomes the PDF
-- External images are not loaded; only images you added are shown, from URLs with a fixed type
-- The PDF is made by the browser's print feature, so the text is selectable, while fonts and page breaks vary slightly by device
+| What you want | Possible? | Why, or what to do instead |
+| --- | --- | --- |
+| Tables, strikethrough, footnotes, task lists | Yes | Converted by markdown-it and its extensions |
+| Turn a bare `https://` URL into a link | Yes | Just write it in your text |
+| Color or center text with HTML tags | No | Raw HTML is not interpreted; tags are shown as text |
+| Show an image from an external URL | No | Add the image from your device with "Add images" and refer to it by relative path |
+| Links such as `javascript:` | No | They are left as plain text, not links |
+| Select, copy and search text in the PDF | Yes | The print feature keeps text as text |
+| Add page numbers | Through the browser | Turn on "Headers and footers" in the print dialog |
+| Get identical page breaks on Windows and Mac | No | Fonts differ by device; open the PDF and check it before sending |
+| Keep a table or code block longer than a page in one piece | No | The tool asks the browser to avoid splits, but the browser decides |
 
-To try it, open the [Markdown to PDF tool](/). Other articles are in the [guide list](/guide/).
+HTML, external images and some kinds of links are off limits for the same reason: opening a Markdown file someone gave you should never run a script or contact an outside server.

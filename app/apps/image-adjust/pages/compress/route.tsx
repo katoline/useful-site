@@ -5,6 +5,7 @@ import { type CompressFormat, FORMAT_LABEL, isCompressFormat } from "../../domai
 import { faqFromDict, ImageTool } from "../../features/image-processing";
 import { remoteImageLoader } from "../../features/remote-image";
 import { useI18n } from "../../i18n";
+import { FormatLinks } from "../../shared/FormatLinks";
 import { PageDetails } from "../../shared/PageDetails";
 import { faqJsonLd, webApplicationJsonLd } from "../../shared/seo/json-ld";
 import { buildPageMeta, metaContext } from "../../shared/seo/meta";
@@ -68,6 +69,7 @@ export default function CompressFormatPage() {
           label: t("pages.guide.articles.optimize-lp-images"),
         }}
       />
+      <FormatLinks current={`compress/${format}`} />
     </>
   );
 }

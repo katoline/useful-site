@@ -22,6 +22,11 @@ export interface AppManifest {
   description: Record<Lang, string>;
   /** ポータルのカードに出す「できること」。各言語 2〜4 個の短い語句。 */
   highlights?: Record<Lang, string[]>;
+  /**
+   * ポータル（/）の「おすすめの記事」に出すガイド。slug は content/<lang>/<slug>.mdx、title はその frontmatter の
+   * title と同じにする（tests/unit/content.test.ts が確かめる。ポータルはアプリの記事を読まずに一覧を作るため）
+   */
+  featuredGuides?: { slug: string; title: Record<Lang, string> }[];
   category: AppCategory;
   status: AppStatus;
   icon: AppIconKey;

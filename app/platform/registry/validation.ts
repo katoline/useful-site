@@ -42,6 +42,17 @@ export function validateManifests(manifests: readonly AppManifest[]): void {
           throw new Error(`Invalid ${lang} app highlights: ${manifest.id}`);
       }
     }
+    if (manifest.featuredGuides) {
+      if (!manifest.menu.some((item) => item.page === "guide"))
+        throw new Error(`Featured guides without a guide menu: ${manifest.id}`);
+      for (const guide of manifest.featuredGuides)
+        if (
+          !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(guide.slug) ||
+          !guide.title.ja?.trim() ||
+          !guide.title.en?.trim()
+        )
+          throw new Error(`Invalid featured guide: ${manifest.id} ${guide.slug}`);
+    }
     if (!(APP_CATEGORIES as readonly string[]).includes(manifest.category))
       throw new Error(`Invalid app category: ${manifest.id}`);
     if (!(APP_STATUSES as readonly string[]).includes(manifest.status))

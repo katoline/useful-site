@@ -1,4 +1,4 @@
-import { absoluteUrl, SITE_NAME } from "~/platform/config";
+import { absoluteUrl, SITE_NAME, SITE_OPERATOR } from "~/platform/config";
 /**
  * 構造化データ（JSON-LD）の組み立て（plan.md §3.7）。
  * meta() からは { "script:ld+json": data } で <head> に出す（buildPageMeta の jsonLd）。
@@ -74,6 +74,11 @@ export function articleJsonLd(input: {
     mainEntityOfPage: absoluteUrl(
       createAppPaths(input.appPath ?? "").localizedPath(input.lang, input.page),
     ),
+    author: {
+      "@type": "Person",
+      name: SITE_OPERATOR,
+      url: absoluteUrl(createAppPaths("").localizedPath(input.lang, "about")),
+    },
     publisher: { "@type": "Organization", name: input.appName ?? SITE_NAME[input.lang] },
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),

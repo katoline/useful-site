@@ -1,13 +1,13 @@
 export const frontmatter = {
   title: "Choosing an Image Format: JPEG, PNG, WebP, SVG and GIF Compared",
   description: "How JPEG, PNG, WebP, SVG and GIF differ in compression, transparency, animation and browser support, plus a quick guide to the right format for photos, logos and screenshots.",
-  datePublished: "2026-10-12",
-  dateModified: "2026-10-12",
+  datePublished: "2026-10-20",
+  dateModified: "2026-12-09",
 };
 
-When you put an image on a website, the first decision is which format to save it in. Pick the wrong one and a photo ends up far too heavy, a logo gets fuzzy edges, or a cut-out keeps a stubborn white background. This guide walks through JPEG, PNG, WebP, SVG and GIF, touches on AVIF, and ends with a practical way to choose.
+One photo on your blog is far heavier than the rest. A logo has fuzzy edges. A cut-out image still has a white background around it. Each of these comes down to the format the image was saved in.
 
-The short version: use JPEG or WebP for photos; PNG or WebP for illustrations and text-heavy screenshots; SVG for logos and icons that must stay sharp at any size; and for animation, consider video or animated WebP before reaching for GIF.
+The usual split: JPEG or WebP for photos; PNG or WebP for illustrations and text-heavy screenshots; SVG for logos and icons that must stay sharp at any size; and for animation, video or animated WebP before GIF. The newer AVIF format comes up at the end of the format-by-format section.
 
 ## Three ideas that explain most of the differences
 
@@ -131,15 +131,6 @@ This site's [image converter and compressor](/) processes images entirely in you
 3. Does it need transparency? Use PNG or WebP.
 4. Is it mostly text or thin lines? Use PNG or lossless WebP.
 5. Is it an animation? Use video or animated WebP, or GIF for something simple.
+6. Is it a site favicon? That needs a set of files in several formats and sizes; see [How to Set Up a Favicon](/guide/favicon-setup/).
 
 In the end, the surest method is to export a couple of candidates and compare size and appearance. Once you have chosen, squeeze the file further with the [WebP compressor](/compress/webp/), the [JPEG compressor](/compress/jpeg/), the [PNG compressor](/compress/png/) or the [SVG compressor](/compress/svg/).
-
-## Summary
-
-- Photos: JPEG or WebP. Logos and illustrations: SVG, PNG or WebP. Animation: video or WebP first.
-- WebP works in all current major browsers (Safari from version 14), so it is safe to use on the web.
-- If you need transparency, JPEG is out.
-- Strip unneeded metadata such as EXIF before publishing.
-- For favicons, which need a special set of files, see [How to Set Up a Favicon](/guide/favicon-setup/).
-
-The right format depends on what is in the image and where it will be used. Use the tables above as a starting point, then test.

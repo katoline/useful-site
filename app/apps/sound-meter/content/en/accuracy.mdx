@@ -3,12 +3,12 @@ export const frontmatter = {
   description:
     "A detailed look at how this site's sound level meter turns microphone audio into estimated dB(A): the weighting filters, Fast and Slow, how Leq and L90 are calculated, and how the calibration offset was chosen — plus what has been verified and what has not.",
   datePublished: "2026-11-28",
-  dateModified: "2026-11-28",
+  dateModified: "2026-12-09",
 };
 
-There are plenty of sound meter apps and websites, but few of them explain how the number on screen is actually calculated, or how far you can trust it. This article walks through the calculations this site's [Sound Level Meter](/) performs, in the order the audio flows from the microphone to the result. It also separates what is checked by automated tests from what has not yet been confirmed on real devices.
+All a browser can give a web page from the microphone is the level relative to the digital maximum (dBFS). The "estimated dB" on screen is built from that by applying frequency and time weightings and adding a per-device calibration offset, and how far you can trust it comes down mainly to the microphone and that offset. Below we follow the calculations this site's [Sound Level Meter](/) performs, in the order the audio flows from the microphone to the result, and separate what is checked by automated tests from what has not yet been confirmed on real devices.
 
-For choosing settings and practical measuring tips, see [How to Measure Noise Accurately with Your Phone](/guide/how-to-measure/). For what decibels mean and how loud everyday sounds are, see [Decibel Levels of Everyday Sounds](/guide/noise-levels/). This article covers what happens under the hood, and how accurate the result is.
+For choosing settings and practical measuring tips, see [How to Measure Noise Accurately with Your Phone](/guide/how-to-measure/). For what decibels mean and how loud everyday sounds are, see [Decibel Levels of Everyday Sounds](/guide/noise-levels/). The focus here is what happens under the hood, and how accurate the result is.
 
 ## From microphone audio to numbers
 
@@ -135,11 +135,15 @@ If you have side-by-side results against a commercial meter or a calibrated app 
 
 Microphone audio is turned into numbers every 0.1 seconds inside your browser and is never recorded, stored or sent. The microphone turns off automatically when the measurement ends or you stop it. "Save CSV" saves only the computed numbers, directly to your device. See the [Privacy Policy](/privacy/) for details.
 
-## Summary
+## By use: how far to rely on the reading
 
-- The frequency weightings are digital versions of the standard's formulas, and automated tests confirm they are within 0.2 dB of the reference values from 31.5 Hz to 4 kHz.
-- Fast and Slow, Leq, Lmax and Lmin, and L10 to L90 follow the same approach as the standard and use every sample.
-- Estimated dB is dBFS plus an offset, so accuracy is mainly determined by the microphone and the offset. The iPhone and iPad default comes from a single comparison; the others are provisional.
-- If you need accurate values, use "Match a reference (calibrate)" with a meter you have.
+| Use | How far to rely on it |
+| --- | --- |
+| Comparing readings on the same device with the same settings (window open vs closed, day vs night) | Works well, because any offset error cancels out |
+| Reading the level of a quiet room on an iPhone or iPad | Close to the conditions the default was set in (about 42 dB(A)), though it comes from a single comparison |
+| Measuring loud sounds (70 dB and above) on an iPhone or iPad | Not yet checked. When the microphone or circuitry saturates, the reading is lower than reality |
+| Reading absolute levels on Android or a computer | The +100 dB default is provisional and has not been compared with a real meter. Use "Match a reference (calibrate)" with a meter you have |
+| Measuring low sounds with C or Z weighting | Small microphones pick up low frequencies poorly, so readings tend to be low |
+| Evidence in neighbour disputes, workplace noise management, formal reports | Not suitable. Contact your local authority or a professional with a certified meter |
 
-Now that you know how it works, try [measuring with the Sound Level Meter](/). More articles are in the [guide index](/guide/).
+The calculation side is covered by automated tests; the frequency weightings, for example, are within 0.2 dB of the standard from 31.5 Hz to 4 kHz. Most of the uncertainty in the right-hand column comes from the microphone and the offset, before any calculation happens.

@@ -37,6 +37,8 @@ export const SITE_ORIGIN: string = readEnvOrigin() ?? DEFAULT_SITE_ORIGIN;
 
 export const STORAGE_PREFIX = "site:";
 export const SITE_NAME = { ja: "便利ツール集", en: "Handy Tools" } as const;
+/** 運営者・記事の執筆者の名前（/about/ の運営者情報・記事の署名・Article の JSON-LD の author） */
+export const SITE_OPERATOR = "katoline";
 /** お問い合わせ先のメールアドレス（運営者情報・規約類の本文は MDX の `<ContactEmail />` で出す） */
 export const CONTACT_EMAIL = "tonosaki.sub@gmail.com";
 export function absoluteUrl(path: string): string {

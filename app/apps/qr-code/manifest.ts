@@ -11,6 +11,22 @@ export const manifest = {
     ja: ["URL から QR コード", "中央にロゴやアイコン", "PNG・SVG で保存"],
     en: ["QR code from a URL", "Logo or icon in the center", "Save as PNG or SVG"],
   },
+  featuredGuides: [
+    {
+      slug: "qr-tips",
+      title: {
+        ja: "読み取りやすい QR コードの作り方",
+        en: "How to Make QR Codes That Scan Reliably",
+      },
+    },
+    {
+      slug: "qr-uses",
+      title: {
+        ja: "QR コードの活用例と配布前のチェックリスト",
+        en: "QR Code Use Cases and a Pre-Launch Checklist",
+      },
+    },
+  ],
   category: "image",
   status: "public",
   icon: "qr-code",

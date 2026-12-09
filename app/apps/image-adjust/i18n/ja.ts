@@ -15,6 +15,12 @@ export const ja = {
     icons: "アイコン生成",
     guide: "ガイド",
   },
+  formatLinks: {
+    title: "形式別の変換・圧縮ページ",
+    lead: "よく使う組み合わせは、出力形式や説明をその形式に合わせた専用のページからも使えます。",
+    convert: "形式を変換する",
+    compress: "形式を変えずに圧縮する",
+  },
   footer: {
     about: "使い方と特徴",
     privacy: "プライバシーポリシー",
