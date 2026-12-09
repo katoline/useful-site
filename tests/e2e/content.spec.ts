@@ -254,9 +254,9 @@ for (const app of ["markdown-pdf", "qr-code", "sound-meter", "speed-test"]) {
       expect(await page.locator("main .prose-content h2").count()).toBeGreaterThanOrEqual(3);
       // 署名：執筆者（運営者情報へのリンク）と公開日
       const siteBase = base.endsWith("/en/") ? "/en/" : "/";
-      await expect(page.locator(`main [data-article-byline] a[href="${siteBase}about/"]`)).toHaveCount(
-        1,
-      );
+      await expect(
+        page.locator(`main [data-article-byline] a[href="${siteBase}about/"]`),
+      ).toHaveCount(1);
       await expect(page.locator("main [data-article-byline] time").first()).toBeVisible();
       const jsonLd = await page
         .locator('script[type="application/ld+json"]')
