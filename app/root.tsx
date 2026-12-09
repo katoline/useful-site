@@ -13,6 +13,7 @@ import {
   useRouteError,
 } from "react-router";
 import { AdSenseScript } from "~/platform/ads/AdSenseScript";
+import { getAdClient } from "~/platform/ads/config";
 import { CloudflareAnalytics } from "~/platform/analytics/CloudflareAnalytics";
 import { SITE_NAME } from "~/platform/config";
 import { I18nProvider, langFromPathname, translate } from "~/platform/i18n";
@@ -26,6 +27,7 @@ import "./app.css";
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   const lang = langFromPathname(pathname);
+  const adClient = getAdClient();
   return (
     // data-theme はインラインスクリプトが付けるので、ハイドレーションの差分警告を抑える
     <html lang={lang} suppressHydrationWarning>
@@ -44,6 +46,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_COLORS.dark} />
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        {/* AdSense のサイトの所有者の表示。広告のスクリプトはハイドレーション後に読むので、HTML だけで分かるように置く */}
+        {adClient && <meta name="google-adsense-account" content={adClient} />}
         <Meta />
         <Links />
       </head>
