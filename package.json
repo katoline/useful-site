@@ -41,7 +41,7 @@
     "comlink": "^4.4.2",
     "fflate": "^0.8.3",
     "gifsicle-wasm-browser": "file:vendor/gifsicle-wasm-browser-1.5.19-security.1.tgz",
-    "hono": "^4.13.23",
+    "hono": "^5.0.6",
     "image-q": "^4.0.0",
     "isbot": "^5",
     "libimagequant-wasm": "^0.5.0",
